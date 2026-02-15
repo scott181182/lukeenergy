@@ -1,0 +1,30 @@
+---
+import { Menu } from "@lucide/astro";
+import MenuButton from "./MenuButton.astro";
+---
+
+<nav class="flex justify-between items-center px-8 h-nav z-20">
+  <div class="flex gap-4 items-center">
+    <img src="/LukeEnergy.png" class="h-logo w-logo" />
+    <span class="text-4xl brand-title"> Luke Energy </span>
+  </div>
+  <div>
+    <MenuButton/>
+  </div>
+</nav>
+<style scoped>
+  nav {
+    /* background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3); */
+  }
+  .brand-title {
+    font-family: "Michroma", sans-serif;
+    font-weight: bold;
+    color: #a0de59;
+    text-shadow: 2px 2px 0 #e66465;
+  }
+</style>

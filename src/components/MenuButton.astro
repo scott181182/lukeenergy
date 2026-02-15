@@ -1,0 +1,16 @@
+---
+import { Menu } from "@lucide/astro";
+---
+<button class="btn fake-btn">
+  <Menu />
+</button>
+<script>
+    import { animate } from "motion";
+    const buttons = document.querySelectorAll(".fake-btn");
+    
+    for(const btn of buttons) {
+        btn.addEventListener("click", () => {
+            animate(btn, { rotate: [0, 20, -20, 0], keyTimes: [0, 0.25, 0.75, 1] }, { duration: 0.3 })
+        });
+    }
+</script>

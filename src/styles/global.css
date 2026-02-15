@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+    --spacing-nav: 6rem;
+    --spacing-logo: 4rem;
+    --spacing-wheel: calc(3 * (100vh - var(--spacing-nav)));
+    --spacing-wheel-img: calc(var(--spacing-wheel) / 3);
+    --spacing-wheel-margin: 10vh;
+}
+
 body, html {
     width: 100vw;
     height: 100vh;
@@ -9,33 +17,33 @@ body, html {
     background: radial-gradient(circle at bottom, #e66465, #9198e5);
 }
 
+@utility btn {
+    @apply p-1 rounded-lg cursor-pointer hover:bg-white/25 active:bg-white/20;
+}
+
 #wheel {
-    position: absolute;
-    width: calc(300vh);
-    height: calc(300vh);
-    top: 0;
-    left: 0;
-    margin-left: calc(50vw - 150vh);
+    @apply absolute w-wheel h-wheel top-nav left-0;
+
+    margin-left: calc(50vw - var(--spacing-wheel) / 2);
 
     animation: float-up 2s ease-out 1, wheel 30s cubic-bezier(.5,-0.3,.5,1.3) 2s infinite;
 
     &>img {
-        height: 90vh;
-        position: absolute;
-        left: 150vh;
-        top: 150vh;
+        @apply absolute h-wheel-img;
+        left: calc(var(--spacing-wheel) / 2);
+        top: calc(var(--spacing-wheel) / 2);
     }
     &>img:nth-child(1) {
-        transform: translate(-50%, -50%) translateY(-80vh)
+        transform: translate(-50%, -50%) translateY(calc(var(--spacing-wheel-margin) - var(--spacing-wheel-img)))
     }
     &>img:nth-child(2) {
-        transform: translate(-50%, -50%) rotate(90deg) translateY(-80vh)
+        transform: translate(-50%, -50%) rotate(90deg) translateY(calc(var(--spacing-wheel-margin) - var(--spacing-wheel-img)))
     }
     &>img:nth-child(3) {
-        transform: translate(-50%, -50%) rotate(180deg) translateY(-80vh)
+        transform: translate(-50%, -50%) rotate(180deg) translateY(calc(var(--spacing-wheel-margin) - var(--spacing-wheel-img)))
     }
     &>img:nth-child(4) {
-        transform: translate(-50%, -50%) rotate(270deg) translateY(-80vh)
+        transform: translate(-50%, -50%) rotate(270deg) translateY(calc(var(--spacing-wheel-margin) - var(--spacing-wheel-img)))
     }
 }
 
